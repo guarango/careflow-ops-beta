@@ -169,7 +169,7 @@ export default function AssignedClientsTab({ staff }) {
             className="pl-9"
           />
         </div>
-        <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
+        <div className="space-y-1">
           {sortedHouses.map(house => {
             const isAssigned = localHouseIds.includes(house.id);
             const clientCount = clients.filter(c => c.house_id === house.id).length;
@@ -219,7 +219,7 @@ export default function AssignedClientsTab({ staff }) {
             className="pl-9"
           />
         </div>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+        <div className="space-y-1">
           {sortedClients.map(client => {
             const isAssigned = localClientIds.includes(client.id);
             const services = (client.service_enrollments || []).map(e => e.service_type).filter(Boolean).join(", ");
