@@ -81,7 +81,7 @@ const EMPTY_FORM = {
   data_collection_instructions: "", goal_author: "", supervising_clinician: "",
   start_date: "", target_date: "", next_review_date: "", regulatory_framework: "",
   team_notes: "", progress_entries: [],
-  charting_mode: "Scheduled", schedule_days: [], prn_monthly_minimum: null,
+  charting_mode: "Scheduled", schedule_days: [], scheduled_time: "", prn_monthly_minimum: null,
   measurement_type: "", target_value: null,
 };
 

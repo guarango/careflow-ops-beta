@@ -11,7 +11,7 @@ import {
   Pill, Clock, ShieldCheck, DollarSign, Target, Calendar,
   UsersRound, ReceiptText, Briefcase, Settings, Home,
   Eye, ChevronDown, ChevronRight, Menu, X, FileText, Stethoscope, Brain, Bell,
-  ScrollText, UserSearch, FileSignature, GraduationCap, ClipboardCheck, BarChart3, Trophy, FileBadge
+  ScrollText, UserSearch, FileSignature, GraduationCap, ClipboardCheck, BarChart3, Trophy, FileBadge, ListChecks
 } from "lucide-react";
 import UserPickerDialog from "@/components/shared/UserPickerDialog";
 import { useImpersonation } from "@/lib/ImpersonationContext";
@@ -20,6 +20,7 @@ const ALL_NAV = [
   {
     section: "Clinical Care",
     items: [
+      { path: "/my-shift", label: "My Shift", icon: ListChecks },
       { path: "/", label: "Dashboard", icon: LayoutDashboard },
       { path: "/clients", label: "Clients", icon: Users },
       { path: "/goals", label: "Goals", icon: Target },
@@ -121,7 +122,8 @@ export default function Sidebar() {
 
   const visibleSections = ALL_NAV.map((section) => ({
     ...section,
-    items: section.items.filter((item) => canAccessPath(item.path)),
+    // A DSP's landing page is My Shift — the agency dashboard is not theirs.
+    items: section.items.filter((item) => canAccessPath(item.path) && !(role === "dsp" && item.path === "/")),
   })).filter((section) => section.items.length > 0);
 
   // ─── Full sidebar content (mobile overlay + desktop) ─────────────────────

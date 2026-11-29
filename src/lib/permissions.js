@@ -28,7 +28,8 @@ export const SUBJECTS = ["dsp", "manager", "admin", "hr_bundle", "billing_bundle
 export const NAV_ACCESS = {
   "/":                      ["dsp", "manager", "admin"],
   "/clients":               ["dsp", "manager", "admin"],
-  "/goals":                 ["dsp", "manager", "admin"],
+  "/my-shift":              ["dsp"],
+  "/goals":                 ["manager", "admin"],
   "/bsp":                   ["dsp", "manager", "admin"],
   "/isp":                   ["manager", "admin"],
   "/summaries/monthly":     ["manager", "admin"],
@@ -158,6 +159,7 @@ export const FEATURE_SECTIONS = [
         { code: "editClients", level: "Edit", label: "Edit client records" },
         { code: "deleteClient", level: "Delete", label: "Delete client" },
       ] },
+      { key: "myShift", label: "My shift", paths: ["/my-shift"] },
       { key: "goals", label: "Client goals", paths: ["/goals"], actions: [
         { code: "editGoals", level: "Edit", label: "Edit goals" },
       ] },

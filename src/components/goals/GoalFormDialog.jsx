@@ -375,6 +375,14 @@ export default function GoalFormDialog({ open, onClose, editing, form, setForm, 
 
               {f.charting_mode === "Scheduled" && (
                 <div>
+                  <Label>Time of Day <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                  <Input type="time" value={f.scheduled_time || ""} onChange={e => set("scheduled_time", e.target.value)} />
+                  <FieldHint>Sets when this goal appears and its order on the DSP's My Shift screen.</FieldHint>
+                </div>
+              )}
+
+              {f.charting_mode === "Scheduled" && (
+                <div>
                   <Label>Schedule Days</Label>
                   <p className="text-xs text-muted-foreground mb-2">Select which days this goal should be charted.</p>
                   <div className="grid grid-cols-7 gap-1.5">

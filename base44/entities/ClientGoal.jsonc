@@ -311,6 +311,10 @@
       },
       "description": "Shift IDs this scheduled goal should be charted on (optional)"
     },
+    "scheduled_time": {
+      "type": "string",
+      "description": "Optional time of day (HH:MM) the scheduled goal should be charted. Untimed goals sort after timed ones."
+    },
     "prn_monthly_minimum": {
       "type": "number",
       "description": "Optional minimum number of times per month a PRN goal should be charted"
