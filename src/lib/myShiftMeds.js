@@ -98,12 +98,18 @@ export async function logMedicationDose({
   status,
   reason = "",
   notes = "",
+  qty = "1",
+  eventTime = "",
   staffId,
   staffName,
 }) {
   const now = new Date();
   const stamp = clockNow(now);
-  const late = isDoseOverdue({ dateStr: shift.date, time, now });
+  const eventStamp = eventTime || stamp;
+  const [y, mo, d] = String(shift.date).split("-").map(Number);
+  const [eh, em] = eventStamp.split(":").map(Number);
+  const givenAt = new Date(y, mo - 1, d, eh || 0, em || 0, 0, 0);
+  const late = isDoseOverdue({ dateStr: shift.date, time, now: givenAt });
   return base44.entities.MedicationLog.create({
     medication_id: med.id,
     client_id: client?.id || shift.client_id,
@@ -112,7 +118,7 @@ export async function logMedicationDose({
     scheduled_time: time || "",
     date: shift.date,
     time: stamp,
-    event_time: stamp,
+    event_time: eventStamp,
     recorded_at: now.toISOString(),
     entered_by_name: staffName,
     administered_by: staffId || "",
@@ -121,7 +127,7 @@ export async function logMedicationDose({
     status,
     reason: status === "Administered" ? "" : reason,
     notes,
-    qty: "1",
+    qty: qty || "1",
     signed: true,
     signed_by: staffName,
     signed_at: now.toISOString(),

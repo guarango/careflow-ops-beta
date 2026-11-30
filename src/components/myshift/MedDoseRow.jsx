@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatTime } from "@/lib/myShift";
 
@@ -17,26 +18,71 @@ const ACTION_CLASS = {
   Missed: "border-border bg-card text-slate-700 hover:bg-muted",
 };
 
-export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
-  const { med, time } = dose;
-  const meta = [med.dosage, med.route].filter(Boolean).join(" · ");
-
+function Field({ label, children }) {
   return (
-    <div
+    <div>
+      <p className="mb-0.5 text-[9px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+function Value({ children }) {
+  return <p className="break-words pt-1 text-[11px] font-medium text-foreground">{children || "—"}</p>;
+}
+
+function TimeBadge({ time, overdue }) {
+  return (
+    <span
       className={cn(
-        "rounded-xl border p-3",
-        log ? "border-emerald-200 bg-emerald-50/40" : overdue ? "border-red-300 bg-red-50/50" : "border-border bg-card"
+        "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold",
+        overdue ? "bg-red-600 text-white" : "bg-muted text-foreground"
       )}
     >
+      {time}
+    </span>
+  );
+}
+
+export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
+  const { med, time } = dose;
+  const [qty, setQty] = useState(log?.qty || "1");
+  const [eventTime, setEventTime] = useState(log?.event_time || "");
+
+  if (log) {
+    return (
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
+        <div className="flex items-start gap-2.5">
+          <TimeBadge time={time} />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <p className="break-words text-sm font-bold leading-snug">{med.medication_name}</p>
+              <span className="rounded border border-emerald-300 bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-emerald-800">
+                {log.status}
+              </span>
+            </div>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              {[med.dosage, med.route].filter(Boolean).join(" · ")}
+            </p>
+            <p className="mt-2 flex items-start gap-1.5 text-[11px] font-semibold text-emerald-800">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span className="break-words">
+                {log.status === "Administered" ? "Passed" : log.status} at {formatTime(log.event_time || log.time)}
+                {log.qty ? ` · Qty ${log.qty}` : ""}
+                {log.administered_by_name ? ` · ${log.administered_by_name}` : ""}
+                {log.reason ? ` · ${log.reason}` : ""}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("rounded-xl border p-3", overdue ? "border-red-300 bg-red-50/50" : "border-border bg-card")}>
       <div className="flex items-start gap-2.5">
-        <span
-          className={cn(
-            "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold",
-            overdue && !log ? "bg-red-600 text-white" : "bg-muted text-foreground"
-          )}
-        >
-          {time}
-        </span>
+        <TimeBadge time={time} overdue={overdue} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <p className="break-words text-sm font-bold leading-snug">{med.medication_name}</p>
@@ -45,46 +91,69 @@ export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
                 Controlled
               </span>
             )}
-            {overdue && !log && (
+            {overdue && (
               <span className="inline-flex items-center gap-1 rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-red-700">
                 <AlertTriangle className="h-2.5 w-2.5" /> Overdue
               </span>
             )}
           </div>
-          {meta && <p className="mt-0.5 text-[11px] text-muted-foreground">{meta}</p>}
+
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <Field label="Qty Admin">
+              <Input
+                value={qty}
+                onChange={(e) => setQty(e.target.value)}
+                className="h-7 px-2 text-xs"
+                inputMode="decimal"
+              />
+            </Field>
+            <Field label="Qty/Unit">
+              <Value>{med.dosage}</Value>
+            </Field>
+            <Field label="Route">
+              <Value>{med.route}</Value>
+            </Field>
+            <Field label="Diagnosis">
+              <Value>{med.diagnosis}</Value>
+            </Field>
+          </div>
+
+          <div className="mt-2">
+            <Field label="Time Given (actual)">
+              <Input
+                type="time"
+                value={eventTime}
+                onChange={(e) => setEventTime(e.target.value)}
+                className="h-7 w-full px-2 text-xs sm:max-w-[140px]"
+              />
+              <p className="mt-0.5 text-[9px] text-muted-foreground">Leave blank to use the time you sign.</p>
+            </Field>
+          </div>
+
           {med.instructions && (
-            <p className="mt-1.5 break-words rounded-md bg-muted/60 px-2 py-1 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 break-words rounded-md bg-muted/60 px-2 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Instructions: </span>
               {med.instructions}
             </p>
           )}
 
-          {log ? (
-            <p className="mt-2 flex items-start gap-1.5 text-[11px] font-semibold text-emerald-800">
-              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span className="break-words">
-                {log.status === "Administered" ? "Passed" : log.status} at {formatTime(log.event_time || log.time)}
-                {log.administered_by_name ? ` · ${log.administered_by_name}` : ""}
-                {log.reason ? ` · ${log.reason}` : ""}
-              </span>
-            </p>
-          ) : (
-            <div className="mt-2 grid grid-cols-4 gap-1.5">
-              {DOSE_ACTIONS.map((action) => (
-                <button
-                  key={action.status}
-                  type="button"
-                  disabled={saving}
-                  onClick={() => onAction(action, dose)}
-                  className={cn(
-                    "rounded-lg border py-1.5 text-[10px] font-bold transition-colors disabled:opacity-50",
-                    ACTION_CLASS[action.status]
-                  )}
-                >
-                  {action.label}
-                </button>
-              ))}
-            </div>
-          )}
+          <p className="mt-2 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Status</p>
+          <div className="mt-1 grid grid-cols-4 gap-1.5">
+            {DOSE_ACTIONS.map((action) => (
+              <button
+                key={action.status}
+                type="button"
+                disabled={saving}
+                onClick={() => onAction(action, dose, { qty, eventTime })}
+                className={cn(
+                  "rounded-lg border py-1.5 text-[10px] font-bold transition-colors disabled:opacity-50",
+                  ACTION_CLASS[action.status]
+                )}
+              >
+                {action.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

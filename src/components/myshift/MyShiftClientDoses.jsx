@@ -8,7 +8,7 @@ export default function MyShiftClientDoses({ shift, client, doses = [], medLogs 
   const [savingKey, setSavingKey] = useState(null);
   const [error, setError] = useState("");
 
-  const write = async (dose, status, reason, notes) => {
+  const write = async (dose, status, reason, notes, details = {}) => {
     setSavingKey(dose.key);
     setError("");
     try {
@@ -20,6 +20,8 @@ export default function MyShiftClientDoses({ shift, client, doses = [], medLogs 
         status,
         reason,
         notes,
+        qty: details.qty,
+        eventTime: details.eventTime,
         staffId,
         staffName,
       });
@@ -33,13 +35,13 @@ export default function MyShiftClientDoses({ shift, client, doses = [], medLogs 
     }
   };
 
-  const onAction = async (action, dose) => {
+  const onAction = async (action, dose, details) => {
     if (action.needsReason) {
       setError("");
-      setPrompt({ dose, status: action.status });
+      setPrompt({ dose, status: action.status, details });
       return;
     }
-    await write(dose, action.status, "", "");
+    await write(dose, action.status, "", "", details);
   };
 
   return (
@@ -77,7 +79,7 @@ export default function MyShiftClientDoses({ shift, client, doses = [], medLogs 
           setError("");
         }}
         onSubmit={async ({ reason, notes }) => {
-          const ok = await write(prompt.dose, prompt.status, reason, notes);
+          const ok = await write(prompt.dose, prompt.status, reason, notes, prompt.details);
           if (ok) setPrompt(null);
         }}
       />
