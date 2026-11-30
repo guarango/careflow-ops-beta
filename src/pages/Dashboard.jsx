@@ -1,8 +1,8 @@
 import React from "react";
-import { Navigate } from "react-router-dom";
 import { useRole } from "@/hooks/useRole";
 import { useAuth } from "@/lib/AuthContext";
 import AdminDashboard from "@/components/dashboard/AdminDashboard";
+import DSPDashboard from "@/components/dashboard/DSPDashboard";
 import HRDashboard from "@/components/dashboard/HRDashboard";
 
 export default function Dashboard() {
@@ -12,13 +12,12 @@ export default function Dashboard() {
   // (a DSP being previewed must never see the admin's data).
   const viewer = effectiveUser || user;
 
-  // DSPs land on My Shift — their shift's goals and supports.
-  if (role === "dsp") return <Navigate to="/my-shift" replace />;
-
   // Layout is chosen only on an exact role match — never defaulted to Admin.
   const panel =
     role === "manager" || role === "admin" || role === "super_admin" ? (
       <AdminDashboard user={viewer} />
+    ) : role === "dsp" ? (
+      <DSPDashboard user={viewer} />
     ) : null;
 
   if (!panel) return null;
