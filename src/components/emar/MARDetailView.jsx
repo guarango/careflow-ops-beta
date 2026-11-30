@@ -80,15 +80,15 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
     )}>
       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
         {/* Signature checkbox */}
-        <div className="flex-shrink-0 flex flex-col items-center gap-1 pt-1">
-          <label className="flex flex-col items-center gap-1 cursor-pointer">
+        <div className="flex-shrink-0 pt-1">
+          <label className="flex cursor-pointer items-center gap-2 sm:flex-col sm:gap-1">
             <input
               type="checkbox"
               checked={signed}
               onChange={e => handleSign(e.target.checked)}
               className="w-5 h-5 accent-primary cursor-pointer"
             />
-            <span className="text-[9px] text-gray-400 text-center leading-tight">Staff<br/>Sign</span>
+            <span className="text-[10px] font-medium leading-tight text-gray-500 sm:text-[9px] sm:text-center">Staff Sign</span>
           </label>
         </div>
 
@@ -112,17 +112,17 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
               <Input
                 value={qty}
                 onChange={e => { setQty(e.target.value); onLogChange(med.id, { qty: e.target.value }); }}
-                className="h-7 text-xs px-2 border-gray-200"
+                className="h-8 border-gray-200 px-2 text-xs sm:h-7"
               />
             </div>
             <div>
               <p className="text-gray-400 mb-1">Qty/Unit</p>
               <p className="font-medium text-gray-700 pt-1">{med.dosage || "—"}</p>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <p className="text-gray-400 mb-1">Status</p>
               <Select value={status} onValueChange={v => { setStatus(v); onLogChange(med.id, { status: v }); }}>
-                <SelectTrigger className="h-7 text-xs border-gray-200">
+                <SelectTrigger className="h-8 text-xs border-gray-200 sm:h-7">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -130,20 +130,20 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <p className="text-gray-400 mb-1">Diagnosis</p>
-              <p className="font-medium text-gray-700 pt-1 truncate">{med.diagnosis || "—"}</p>
+              <p className="pt-1 font-medium text-gray-700 sm:truncate">{med.diagnosis || "—"}</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 mt-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <p className="text-gray-400 mb-1 text-xs">Time Given (actual)</p>
               <Input
                 type="time"
                 value={eventTime}
                 onChange={e => { setEventTime(e.target.value); onLogChange(med.id, { event_time: e.target.value }); }}
-                className="h-7 text-xs px-2 border-gray-200"
+                className="h-8 border-gray-200 px-2 text-xs sm:h-7"
               />
               <p className="text-[9px] text-gray-400 mt-0.5">Leave blank to use the time you sign.</p>
             </div>
@@ -204,7 +204,7 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
         </div>
 
         {/* Options dropdown placeholder */}
-        <button type="button" className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 flex-shrink-0 pt-1">
+        <button type="button" className="flex flex-shrink-0 items-center gap-1 self-end pt-1 text-xs text-gray-400 hover:text-gray-600 sm:self-auto">
           Options <ChevronDown className="w-3 h-3" />
         </button>
       </div>
@@ -289,7 +289,7 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
   })();
 
   return (
-    <div className="bg-gray-50 min-h-full -m-6 p-6">
+    <div className="min-h-full bg-gray-50 -mx-3 -my-4 p-3 md:-mx-4 md:-my-6 md:p-4 lg:-mx-6 lg:-my-8 lg:p-6">
       {/* Header */}
       <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
         <div className="flex items-center gap-3">
@@ -301,7 +301,7 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <h2 className="text-xl font-bold text-gray-900">{time} — {displayDate}</h2>
+            <h2 className="text-lg font-bold text-gray-900 sm:text-xl">{time} — {displayDate}</h2>
             <p className="text-sm text-gray-500">{client.first_name} {client.last_name}</p>
           </div>
         </div>
@@ -430,14 +430,14 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
       {saveError && (
         <p className="text-xs text-red-600 font-medium pt-2">{saveError}</p>
       )}
-      <div className="flex flex-wrap gap-3 pt-2 border-t border-gray-200">
-        <Button onClick={handleSave} disabled={createLogMutation.isPending} className="px-6">
+      <div className="flex flex-wrap gap-2 border-t border-gray-200 pt-3 sm:gap-3">
+        <Button onClick={handleSave} disabled={createLogMutation.isPending} className="w-full px-6 sm:w-auto">
           {createLogMutation.isPending ? "Saving…" : "Save"}
         </Button>
-        <Button variant="outline" onClick={handleSave} disabled={createLogMutation.isPending} className="border-gray-200">
+        <Button variant="outline" onClick={handleSave} disabled={createLogMutation.isPending} className="w-full border-gray-200 sm:w-auto">
           Save &amp; Refresh
         </Button>
-        <Button variant="ghost" onClick={onBack} className="text-gray-500">
+        <Button variant="ghost" onClick={onBack} className="w-full text-gray-500 sm:w-auto">
           Cancel
         </Button>
       </div>
