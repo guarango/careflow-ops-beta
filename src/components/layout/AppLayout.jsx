@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar.jsx";
 import TopNav from "./TopNav.jsx";
 import ReadOnlyInterceptor from "@/components/shared/ReadOnlyInterceptor";
 import PageViewLogger from "@/components/shared/PageViewLogger";
+import PullToRefresh from "@/components/shared/PullToRefresh";
 
 // Sidebar widths:
 //   mobile  (<768px): 0 (hidden, overlay)
@@ -24,9 +25,11 @@ export default function AppLayout() {
         lg:ml-[240px]
         pt-14
       ">
-        <div className="px-3 py-4 md:px-4 md:py-6 lg:px-6 lg:py-8 max-w-full">
-          <Outlet />
-        </div>
+        <PullToRefresh>
+          <div className="px-3 py-4 md:px-4 md:py-6 lg:px-6 lg:py-8 max-w-full">
+            <Outlet />
+          </div>
+        </PullToRefresh>
       </main>
     </div>
   );
