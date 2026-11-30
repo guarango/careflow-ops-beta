@@ -79,19 +79,6 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
       !isMissed && isControlled && "border-l-4 border-l-red-400"
     )}>
       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-        {/* Signature checkbox */}
-        <div className="flex-shrink-0 pt-1">
-          <label className="flex cursor-pointer items-center gap-2 sm:flex-col sm:gap-1">
-            <input
-              type="checkbox"
-              checked={signed}
-              onChange={e => handleSign(e.target.checked)}
-              className="w-5 h-5 accent-primary cursor-pointer"
-            />
-            <span className="text-[10px] font-medium leading-tight text-gray-500 sm:text-[9px] sm:text-center">Staff Sign</span>
-          </label>
-        </div>
-
         {/* Med details */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-2">
@@ -196,17 +183,32 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
             </div>
           )}
 
-          {signed && (
-            <div className="mt-2 flex items-center gap-2 text-[10px] text-green-700 bg-green-50 border border-green-100 rounded px-2 py-1">
-              <span>✓ Signed by {user?.full_name || user?.email || "Staff"} · {format(new Date(), "MM/dd/yyyy h:mm a")}</span>
-            </div>
-          )}
         </div>
 
         {/* Options dropdown placeholder */}
         <button type="button" className="flex flex-shrink-0 items-center gap-1 self-end pt-1 text-xs text-gray-400 hover:text-gray-600 sm:self-auto">
           Options <ChevronDown className="w-3 h-3" />
         </button>
+      </div>
+
+      {/* Staff sign-off — at the bottom of the medication */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
+        {signed ? (
+          <p className="flex items-center gap-2 rounded border border-green-100 bg-green-50 px-2 py-1 text-[10px] text-green-700">
+            <span>✓ Signed by {user?.full_name || user?.email || "Staff"} · {format(new Date(), "MM/dd/yyyy h:mm a")}</span>
+          </p>
+        ) : (
+          <p className="text-[10px] text-gray-400">Sign below to record this medication.</p>
+        )}
+        <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">
+          <input
+            type="checkbox"
+            checked={signed}
+            onChange={e => handleSign(e.target.checked)}
+            className="h-4 w-4 cursor-pointer accent-primary"
+          />
+          <span className="text-xs font-semibold text-gray-600">Staff Sign</span>
+        </label>
       </div>
     </div>
   );
