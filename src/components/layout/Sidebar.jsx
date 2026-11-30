@@ -20,8 +20,8 @@ const ALL_NAV = [
   {
     section: "Clinical Care",
     items: [
-      { path: "/my-shift", label: "My Shift", icon: ListChecks },
       { path: "/", label: "Dashboard", icon: LayoutDashboard },
+      { path: "/my-shift", label: "My Shift", icon: ListChecks },
       { path: "/clients", label: "Clients", icon: Users },
       { path: "/goals", label: "Goals", icon: Target },
       { path: "/session-notes", label: "Session Notes", icon: ClipboardList },
