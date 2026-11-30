@@ -6,8 +6,8 @@
  * this shift. Charting writes the entry onto the shift's service note, so
  * every entry inherits the note's date, times, staff and service code.
  */
-import { format } from "date-fns";
 import { base44 } from "@/api/base44Client";
+import { zonedTimeLabel } from "@/lib/timezone";
 import { noteMinutes } from "@/lib/serviceNote";
 import { hasMeasurement, validateEntry, syncNoteProgressEntries } from "@/lib/goalData";
 import { shiftMissingDocs } from "@/lib/shiftCloseout";
@@ -201,5 +201,5 @@ export async function closeShift({ shift, note, medications = [], medLogs = [], 
   return { ok: true };
 }
 
-/** Local clock label for "charted at" style text. */
-export const nowLabel = () => format(new Date(), "h:mm a");
+/** Working-timezone clock label for "charted at" style text. */
+export const nowLabel = () => zonedTimeLabel();

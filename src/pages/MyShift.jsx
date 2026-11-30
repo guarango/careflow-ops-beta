@@ -1,11 +1,10 @@
 import React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useRole } from "@/hooks/useRole";
 import { useAssignedClients } from "@/hooks/useAssignedClients";
-import { todayISO } from "@/lib/dateUtils";
+import { zonedDateISO, zonedDateLabel } from "@/lib/timezone";
 import { formatTime } from "@/lib/myShift";
 import MyShiftScheduledMeds from "@/components/myshift/MyShiftScheduledMeds";
 import MyShiftScheduledSupports from "@/components/myshift/MyShiftScheduledSupports";
@@ -16,7 +15,8 @@ export default function MyShift() {
   const { staffMemberId } = useAssignedClients();
   const queryClient = useQueryClient();
   const viewer = effectiveUser;
-  const dateStr = todayISO();
+  // The working date is the agency's local date, never the browser's UTC date.
+  const dateStr = zonedDateISO();
   const staffName = viewer?.full_name || viewer?.email || "Staff";
 
   const { data: shifts = [], isLoading } = useQuery({
@@ -81,7 +81,7 @@ export default function MyShift() {
     <div className="mx-auto w-full max-w-2xl space-y-4">
       <div>
         <h1 className="text-lg font-bold tracking-tight">My Shift</h1>
-        <p className="text-xs text-muted-foreground">{format(new Date(), "EEEE, MMMM d, yyyy")}</p>
+        <p className="text-xs text-muted-foreground">{zonedDateLabel()}</p>
         {myShifts.length > 0 && (
           <p className="mt-1 text-[11px] font-medium text-muted-foreground">
             {clientCount} client{clientCount === 1 ? "" : "s"}

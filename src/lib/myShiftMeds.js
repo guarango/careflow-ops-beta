@@ -8,6 +8,7 @@
  */
 import { base44 } from "@/api/base44Client";
 import { weekdayOf } from "@/lib/myShift";
+import { zonedDateISO, zonedInstant, zonedTimeHHMM } from "@/lib/timezone";
 
 const toMinutes = (hhmm) => {
   const [h, m] = String(hhmm || "").split(":").map(Number);
@@ -78,13 +79,9 @@ export function medsSummary({ doses = [], logs = [], clientId, dateStr }) {
 export function isDoseOverdue({ dateStr, time, now = new Date() }) {
   const t = toMinutes(time);
   if (t == null) return false;
-  const [y, mo, d] = dateStr.split("-").map(Number);
-  const scheduled = new Date(y, mo - 1, d, Math.floor(t / 60), t % 60, 0, 0);
+  const scheduled = zonedInstant(dateStr, time);
   return now.getTime() - scheduled.getTime() > 30 * 60 * 1000;
 }
-
-const clockNow = (now) =>
-  `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
 const initialsOf = (name = "") =>
   name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
@@ -104,11 +101,9 @@ export async function logMedicationDose({
   staffName,
 }) {
   const now = new Date();
-  const stamp = clockNow(now);
+  const stamp = zonedTimeHHMM(now);
   const eventStamp = eventTime || stamp;
-  const [y, mo, d] = String(shift.date).split("-").map(Number);
-  const [eh, em] = eventStamp.split(":").map(Number);
-  const givenAt = new Date(y, mo - 1, d, eh || 0, em || 0, 0, 0);
+  const givenAt = zonedInstant(shift.date, eventStamp);
   const late = isDoseOverdue({ dateStr: shift.date, time, now: givenAt });
   return base44.entities.MedicationLog.create({
     medication_id: med.id,
@@ -116,7 +111,7 @@ export async function logMedicationDose({
     client_name: client ? `${client.first_name} ${client.last_name}` : shift.client_name,
     medication_name: med.medication_name,
     scheduled_time: time || "",
-    date: shift.date,
+    date: shift.date || zonedDateISO(now),
     time: stamp,
     event_time: eventStamp,
     recorded_at: now.toISOString(),
@@ -140,14 +135,14 @@ export async function logMedicationDose({
 /** Write a PRN administration, with the reason it was given. */
 export async function logPrnMedication({ shift, client, med, reason, notes = "", staffId, staffName }) {
   const now = new Date();
-  const stamp = clockNow(now);
+  const stamp = zonedTimeHHMM(now);
   return base44.entities.MedicationLog.create({
     medication_id: med.id,
     client_id: client?.id || shift.client_id,
     client_name: client ? `${client.first_name} ${client.last_name}` : shift.client_name,
     medication_name: med.medication_name,
     scheduled_time: "",
-    date: shift.date,
+    date: shift.date || zonedDateISO(now),
     time: stamp,
     event_time: stamp,
     recorded_at: now.toISOString(),
