@@ -89,12 +89,14 @@ export default function MyShift() {
             note={noteForShift(shift.id)}
             medications={medications}
             medLogs={medLogs}
+            staffId={staffMemberId || viewer?.id}
             staffName={staffName}
             dateStr={dateStr}
             onChanged={() => {
               queryClient.invalidateQueries({ queryKey: ["goals"] });
               queryClient.invalidateQueries({ queryKey: ["my-shift"] });
               queryClient.invalidateQueries({ queryKey: ["my-shift-notes"] });
+              queryClient.invalidateQueries({ queryKey: ["med-logs-today"] });
             }}
           />
         ))

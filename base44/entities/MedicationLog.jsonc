@@ -14,6 +14,10 @@
     "medication_name": {
       "type": "string"
     },
+    "scheduled_time": {
+      "type": "string",
+      "description": "Scheduled dose time (HH:mm) this entry charts \u2014 distinguishes multiple doses of the same medication on one date"
+    },
     "administered_by": {
       "type": "string"
     },

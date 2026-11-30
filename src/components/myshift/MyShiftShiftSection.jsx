@@ -3,6 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MyShiftHeader from "./MyShiftHeader";
 import MyShiftItemCard, { defaultDraft } from "./MyShiftItemCard";
+import MyShiftMedsSection from "./MyShiftMedsSection";
 import MyShiftReview from "./MyShiftReview";
 import {
   closeShift,
@@ -21,6 +22,7 @@ export default function MyShiftShiftSection({
   note,
   medications = [],
   medLogs = [],
+  staffId,
   staffName,
   dateStr,
   onChanged,
@@ -131,6 +133,17 @@ export default function MyShiftShiftSection({
           />
         ) : (
           <>
+            <MyShiftMedsSection
+              shift={shift}
+              client={client}
+              medications={medications}
+              medLogs={medLogs}
+              dateStr={dateStr}
+              staffId={staffId}
+              staffName={staffName}
+              onChanged={onChanged}
+            />
+
             {items.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 No scheduled goals for this shift.
