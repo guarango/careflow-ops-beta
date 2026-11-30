@@ -6,7 +6,10 @@ import { base44 } from "@/api/base44Client";
 import { useRole } from "@/hooks/useRole";
 import { useAssignedClients } from "@/hooks/useAssignedClients";
 import { todayISO } from "@/lib/dateUtils";
-import MyShiftShiftSection from "@/components/myshift/MyShiftShiftSection";
+import { formatTime } from "@/lib/myShift";
+import MyShiftScheduledMeds from "@/components/myshift/MyShiftScheduledMeds";
+import MyShiftScheduledSupports from "@/components/myshift/MyShiftScheduledSupports";
+import MyShiftSignOff from "@/components/myshift/MyShiftSignOff";
 
 export default function MyShift() {
   const { effectiveUser } = useRole();
@@ -51,9 +54,19 @@ export default function MyShift() {
     .filter((s) => s.staff_id && (s.staff_id === staffMemberId || s.staff_id === viewer?.id))
     .sort((a, b) => (a.start_time || "").localeCompare(b.start_time || ""));
 
-  const noteForShift = (shiftId) => {
-    const forShift = notes.filter((n) => n.shift_id === shiftId);
-    return forShift.find((n) => n.status !== "Returned") || forShift[0] || null;
+  const clientCount = new Set(myShifts.map((s) => s.client_id)).size;
+  const startTimes = myShifts.map((s) => s.start_time).filter(Boolean).sort();
+  const endTimes = myShifts.map((s) => s.end_time).filter(Boolean).sort();
+  const rangeLabel =
+    startTimes.length && endTimes.length
+      ? `${formatTime(startTimes[0])} – ${formatTime(endTimes[endTimes.length - 1])}`
+      : "";
+
+  const onChanged = () => {
+    queryClient.invalidateQueries({ queryKey: ["goals"] });
+    queryClient.invalidateQueries({ queryKey: ["my-shift"] });
+    queryClient.invalidateQueries({ queryKey: ["my-shift-notes"] });
+    queryClient.invalidateQueries({ queryKey: ["med-logs-today"] });
   };
 
   if (isLoading) {
@@ -69,6 +82,12 @@ export default function MyShift() {
       <div>
         <h1 className="text-lg font-bold tracking-tight">My Shift</h1>
         <p className="text-xs text-muted-foreground">{format(new Date(), "EEEE, MMMM d, yyyy")}</p>
+        {myShifts.length > 0 && (
+          <p className="mt-1 text-[11px] font-medium text-muted-foreground">
+            {clientCount} client{clientCount === 1 ? "" : "s"}
+            {rangeLabel ? ` · ${rangeLabel}` : ""}
+          </p>
+        )}
       </div>
 
       {myShifts.length === 0 ? (
@@ -80,26 +99,41 @@ export default function MyShift() {
           </p>
         </div>
       ) : (
-        myShifts.map((shift) => (
-          <MyShiftShiftSection
-            key={shift.id}
-            shift={shift}
-            client={clients.find((c) => c.id === shift.client_id) || null}
-            goals={goals}
-            note={noteForShift(shift.id)}
+        <>
+          <MyShiftScheduledMeds
+            shifts={myShifts}
+            clients={clients}
             medications={medications}
             medLogs={medLogs}
+            notes={notes}
+            dateStr={dateStr}
             staffId={staffMemberId || viewer?.id}
             staffName={staffName}
-            dateStr={dateStr}
-            onChanged={() => {
-              queryClient.invalidateQueries({ queryKey: ["goals"] });
-              queryClient.invalidateQueries({ queryKey: ["my-shift"] });
-              queryClient.invalidateQueries({ queryKey: ["my-shift-notes"] });
-              queryClient.invalidateQueries({ queryKey: ["med-logs-today"] });
-            }}
+            onChanged={onChanged}
           />
-        ))
+
+          <MyShiftScheduledSupports
+            shifts={myShifts}
+            clients={clients}
+            goals={goals}
+            notes={notes}
+            dateStr={dateStr}
+            staffName={staffName}
+            onChanged={onChanged}
+          />
+
+          <MyShiftSignOff
+            shifts={myShifts}
+            clients={clients}
+            goals={goals}
+            notes={notes}
+            medications={medications}
+            medLogs={medLogs}
+            staffName={staffName}
+            dateStr={dateStr}
+            onChanged={onChanged}
+          />
+        </>
       )}
     </div>
   );
