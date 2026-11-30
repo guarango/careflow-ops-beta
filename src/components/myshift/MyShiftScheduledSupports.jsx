@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { ListChecks } from "lucide-react";
 import MyShiftEventGroup from "./MyShiftEventGroup";
+import MyShiftSection from "./MyShiftSection";
 import MyShiftClientLine from "./MyShiftClientLine";
 import MyShiftClientSupports from "./MyShiftClientSupports";
 import { supportEvents } from "@/lib/myShiftSchedule";
@@ -44,17 +45,11 @@ export default function MyShiftScheduledSupports({
   const chartedTotal = scored.reduce((sum, group) => sum + group.charted, 0);
 
   return (
-    <section className="space-y-2">
-      <div className="flex items-end justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-          <ListChecks className="h-3.5 w-3.5" /> Scheduled supports
-        </p>
-        {total > 0 && (
-          <p className="text-[11px] text-muted-foreground">
-            {chartedTotal} of {total} charted
-          </p>
-        )}
-      </div>
+    <MyShiftSection
+      icon={ListChecks}
+      title="Scheduled supports"
+      meta={total > 0 ? `${chartedTotal} of ${total} charted` : null}
+    >
 
       {scored.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border bg-card py-6 text-center text-xs text-muted-foreground">
@@ -88,6 +83,6 @@ export default function MyShiftScheduledSupports({
           ))}
         </div>
       )}
-    </section>
+    </MyShiftSection>
   );
 }

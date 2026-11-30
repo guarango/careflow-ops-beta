@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { Pill } from "lucide-react";
 import MyShiftEventGroup from "./MyShiftEventGroup";
+import MyShiftSection from "./MyShiftSection";
 import MyShiftClientLine from "./MyShiftClientLine";
 import MyShiftClientDoses from "./MyShiftClientDoses";
 import MyShiftClientPrn from "./MyShiftClientPrn";
@@ -55,17 +56,11 @@ export default function MyShiftScheduledMeds({
   const totalPassed = scored.reduce((sum, group) => sum + group.passed, 0);
 
   return (
-    <section className="space-y-2">
-      <div className="flex items-end justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-          <Pill className="h-3.5 w-3.5" /> Scheduled medications
-        </p>
-        {totalDue > 0 && (
-          <p className="text-[11px] text-muted-foreground">
-            {totalPassed} of {totalDue} charted
-          </p>
-        )}
-      </div>
+    <MyShiftSection
+      icon={Pill}
+      title="Scheduled medications"
+      meta={totalDue > 0 ? `${totalPassed} of ${totalDue} charted` : null}
+    >
 
       {scored.length === 0 && prns.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border bg-card py-6 text-center text-xs text-muted-foreground">
@@ -125,6 +120,6 @@ export default function MyShiftScheduledMeds({
           )}
         </div>
       )}
-    </section>
+    </MyShiftSection>
   );
 }

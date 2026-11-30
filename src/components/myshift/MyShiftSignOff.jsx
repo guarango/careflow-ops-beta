@@ -1,5 +1,6 @@
 import React from "react";
 import { PenLine } from "lucide-react";
+import MyShiftSection from "./MyShiftSection";
 import MyShiftSignOffRow from "./MyShiftSignOffRow";
 import { noteForShift } from "@/lib/myShiftSchedule";
 
@@ -15,11 +16,7 @@ export default function MyShiftSignOff({
   onChanged,
 }) {
   return (
-    <section className="space-y-2">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-        <PenLine className="h-3.5 w-3.5" /> Shift sign-off
-      </p>
-
+    <MyShiftSection icon={PenLine} title="Shift sign-off">
       <div className="space-y-2">
         {shifts.map((shift) => (
           <MyShiftSignOffRow
@@ -36,6 +33,6 @@ export default function MyShiftSignOff({
           />
         ))}
       </div>
-    </section>
+    </MyShiftSection>
   );
 }
