@@ -133,7 +133,16 @@ export async function logMedicationDose({
 }
 
 /** Write a PRN administration, with the reason it was given. */
-export async function logPrnMedication({ shift, client, med, reason, notes = "", staffId, staffName }) {
+export async function logPrnMedication({
+  shift,
+  client,
+  med,
+  reason,
+  notes = "",
+  eventTime = "",
+  staffId,
+  staffName,
+}) {
   const now = new Date();
   const stamp = zonedTimeHHMM(now);
   return base44.entities.MedicationLog.create({
@@ -144,7 +153,7 @@ export async function logPrnMedication({ shift, client, med, reason, notes = "",
     scheduled_time: "",
     date: shift.date || zonedDateISO(now),
     time: stamp,
-    event_time: stamp,
+    event_time: eventTime || stamp,
     recorded_at: now.toISOString(),
     entered_by_name: staffName,
     administered_by: staffId || "",

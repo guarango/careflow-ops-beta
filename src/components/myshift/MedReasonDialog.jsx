@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { zonedTimeHHMM } from "@/lib/timezone";
 import {
   Dialog,
   DialogContent,
@@ -17,6 +19,7 @@ export default function MedReasonDialog({
   description,
   reasonLabel = "Reason · Required",
   reasonPlaceholder = "Why?",
+  showTime = false,
   saving,
   error,
   onClose,
@@ -24,12 +27,15 @@ export default function MedReasonDialog({
 }) {
   const [reason, setReason] = useState("");
   const [notes, setNotes] = useState("");
+  const [eventTime, setEventTime] = useState("");
   const [localError, setLocalError] = useState("");
 
   useEffect(() => {
     if (open) {
       setReason("");
       setNotes("");
+      // Pre-fill the actual time with the current time so it can be corrected.
+      setEventTime(zonedTimeHHMM());
       setLocalError("");
     }
   }, [open]);
@@ -39,7 +45,7 @@ export default function MedReasonDialog({
       setLocalError("Add a short reason.");
       return;
     }
-    onSubmit({ reason: reason.trim(), notes: notes.trim() });
+    onSubmit({ reason: reason.trim(), notes: notes.trim(), eventTime });
   };
 
   return (
@@ -51,6 +57,20 @@ export default function MedReasonDialog({
         </DialogHeader>
 
         <div className="space-y-2">
+          {showTime && (
+            <div>
+              <Label className="text-[11px] text-muted-foreground">Time given (actual)</Label>
+              <Input
+                type="time"
+                value={eventTime}
+                onChange={(e) => setEventTime(e.target.value)}
+                className="h-8 text-sm"
+              />
+              <p className="mt-0.5 text-[10px] text-muted-foreground">
+                Fills with the current time — edit it if it was given earlier or later.
+              </p>
+            </div>
+          )}
           <div>
             <Label className="text-[11px] text-muted-foreground">{reasonLabel}</Label>
             <Textarea

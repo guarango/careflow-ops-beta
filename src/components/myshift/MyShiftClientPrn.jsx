@@ -9,11 +9,11 @@ export default function MyShiftClientPrn({ shift, client, prns = [], medLogs = [
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const submit = async ({ reason, notes }) => {
+  const submit = async ({ reason, notes, eventTime }) => {
     setSaving(true);
     setError("");
     try {
-      await logPrnMedication({ shift, client, med: prompt, reason, notes, staffId, staffName });
+      await logPrnMedication({ shift, client, med: prompt, reason, notes, eventTime, staffId, staffName });
       setPrompt(null);
       onChanged?.();
     } catch (err) {
@@ -67,6 +67,7 @@ export default function MyShiftClientPrn({ shift, client, prns = [], medLogs = [
         description="Record why this PRN medication was given."
         reasonLabel="Reason given · Required"
         reasonPlaceholder="What prompted this PRN?"
+        showTime
         saving={saving}
         error={error}
         onClose={() => {
