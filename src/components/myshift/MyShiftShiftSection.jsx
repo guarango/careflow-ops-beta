@@ -107,7 +107,7 @@ export default function MyShiftShiftSection({
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <MyShiftHeader shift={shift} client={client} total={items.length} charted={charted} />
 
-      <div className="space-y-3 p-4">
+      <div className="space-y-3 p-3 sm:p-4">
         {closed && (
           <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-medium text-emerald-800">
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />

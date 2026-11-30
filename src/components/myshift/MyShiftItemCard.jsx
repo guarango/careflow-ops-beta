@@ -38,7 +38,7 @@ function ChartingFields({ goal, draft, onChange, onSave, saving }) {
   })();
 
   return (
-    <div className="mt-3 space-y-2.5">
+    <div className="mt-3 min-w-0 space-y-2.5">
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -69,7 +69,7 @@ function ChartingFields({ goal, draft, onChange, onSave, saving }) {
       {draft.outcome === "done" && (
         <>
           {kind === "trials" && (
-            <div className="flex items-end gap-2">
+            <div className="flex flex-wrap items-end gap-2">
               <div className="w-20">
                 <Label className="text-[10px] text-muted-foreground">Correct</Label>
                 <Input
@@ -205,7 +205,7 @@ export default function MyShiftItemCard({ goal, itemState, draft, onChange, onSa
   return (
     <div
       className={cn(
-        "rounded-2xl border bg-card p-4 transition-colors",
+        "min-w-0 overflow-hidden rounded-2xl border bg-card p-4 transition-colors",
         done ? "border-emerald-200" : missed ? "border-amber-200" : "border-border"
       )}
     >
@@ -224,10 +224,10 @@ export default function MyShiftItemCard({ goal, itemState, draft, onChange, onSa
           <p className="text-[11px] text-muted-foreground">
             {goal.scheduled_time ? formatTime(goal.scheduled_time) : "Anytime"} · Goal · {goal.domain}
           </p>
-          <p className="mt-0.5 text-sm font-bold leading-snug">{goal.goal_title}</p>
+          <p className="mt-0.5 break-words text-sm font-bold leading-snug">{goal.goal_title}</p>
 
           {instructions && (
-            <div className="mt-2 rounded-lg bg-muted/60 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+            <div className="mt-2 break-words rounded-lg bg-muted/60 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">How to support: </span>
               {instructions}
             </div>
@@ -239,7 +239,7 @@ export default function MyShiftItemCard({ goal, itemState, draft, onChange, onSa
                 Done · {entry.score || "recorded"}
                 {entry.prompt_level ? ` · ${entry.prompt_level}` : ""}
               </p>
-              {entry.notes && <p className="mt-0.5 text-[11px] text-muted-foreground">"{entry.notes}"</p>}
+              {entry.notes && <p className="mt-0.5 break-words text-[11px] text-muted-foreground">"{entry.notes}"</p>}
             </>
           )}
 
@@ -248,7 +248,7 @@ export default function MyShiftItemCard({ goal, itemState, draft, onChange, onSa
               <p className="mt-2 text-[11px] font-semibold text-amber-800">
                 Not charted · {entry.missed_reason}
               </p>
-              {entry.missed_comment && <p className="mt-0.5 text-[11px] text-muted-foreground">{entry.missed_comment}</p>}
+              {entry.missed_comment && <p className="mt-0.5 break-words text-[11px] text-muted-foreground">{entry.missed_comment}</p>}
             </>
           )}
 

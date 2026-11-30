@@ -8,7 +8,7 @@ export default function MyShiftHeader({ shift, client, total, charted }) {
   const meta = [shift.house_name, shift.service_code, shiftRange(shift)].filter(Boolean).join(" · ");
 
   return (
-    <div className="rounded-t-2xl bg-slate-900 px-5 py-4 text-white">
+    <div className="rounded-t-2xl bg-slate-900 px-4 py-4 text-white sm:px-5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-bold tracking-tight">My Shift</p>
         <p className="text-right text-[11px] leading-snug text-slate-400">{meta}</p>
