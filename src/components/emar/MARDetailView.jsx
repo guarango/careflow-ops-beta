@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Printer, Download, ChevronDown } from "lucide-react";
+import { ArrowLeft, Printer, Download, ChevronDown, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { base44 } from "@/api/base44Client";
@@ -29,6 +29,8 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
   const needsReason = status !== "Administered";
 
   const handleSign = (checked) => {
+    // A sign-off can never be undone once recorded.
+    if (signed && !checked) return;
     setSigned(checked);
     if (checked) {
       const fullName = user?.full_name || user?.email || "Staff";
@@ -200,15 +202,21 @@ function MedRow({ med, log, onLogChange, isControlled, isPRN, isMissed, schedule
         ) : (
           <p className="text-[10px] text-gray-400">Sign below to record this medication.</p>
         )}
-        <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">
-          <input
-            type="checkbox"
-            checked={signed}
-            onChange={e => handleSign(e.target.checked)}
-            className="h-4 w-4 cursor-pointer accent-primary"
-          />
-          <span className="text-xs font-semibold text-gray-600">Staff Sign</span>
-        </label>
+        {signed ? (
+          <span className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
+            <Lock className="h-3.5 w-3.5" /> Signed
+          </span>
+        ) : (
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50">
+            <input
+              type="checkbox"
+              checked={signed}
+              onChange={e => handleSign(e.target.checked)}
+              className="h-4 w-4 cursor-pointer accent-primary"
+            />
+            <span className="text-xs font-semibold text-gray-600">Staff Sign</span>
+          </label>
+        )}
       </div>
     </div>
   );
