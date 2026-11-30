@@ -55,6 +55,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import ProtectedRoute from './components/ProtectedRoute';
 import AccountAccessGuard from './components/shared/AccountAccessGuard';
+import RedirectIfAuthenticated from './components/shared/RedirectIfAuthenticated';
 import StaffOnboardingGuard from './components/shared/StaffOnboardingGuard';
 import MyProfile from './pages/MyProfile';
 import MyOnboarding from './pages/MyOnboarding';
@@ -87,8 +88,8 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       {/* Auth pages */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<RedirectIfAuthenticated><Login /></RedirectIfAuthenticated>} />
+      <Route path="/register" element={<RedirectIfAuthenticated><Register /></RedirectIfAuthenticated>} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
