@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatTime } from "@/lib/myShift";
+import { zonedTimeHHMM } from "@/lib/timezone";
 
 export const DOSE_ACTIONS = [
   { status: "Administered", label: "Pass", needsReason: false },
@@ -48,6 +49,19 @@ export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
   const { med, time } = dose;
   const [qty, setQty] = useState(log?.qty || "1");
   const [eventTime, setEventTime] = useState(log?.event_time || "");
+  const [pendingPass, setPendingPass] = useState(false);
+
+  // Pass pre-fills the actual time given with the current time so it can be
+  // corrected before the dose is saved.
+  const handleAction = (action) => {
+    if (action.status === "Administered") {
+      setEventTime((current) => current || zonedTimeHHMM());
+      setPendingPass(true);
+      return;
+    }
+    setPendingPass(false);
+    onAction(action, dose, { qty, eventTime });
+  };
 
   if (log) {
     return (
@@ -126,7 +140,9 @@ export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
                 onChange={(e) => setEventTime(e.target.value)}
                 className="h-7 w-full px-2 text-xs sm:max-w-[140px]"
               />
-              <p className="mt-0.5 text-[9px] text-muted-foreground">Leave blank to use the time you sign.</p>
+              <p className="mt-0.5 text-[9px] text-muted-foreground">
+                Fills with the current time when you pass — edit it if the dose was given earlier or later.
+              </p>
             </Field>
           </div>
 
@@ -144,16 +160,41 @@ export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
                 key={action.status}
                 type="button"
                 disabled={saving}
-                onClick={() => onAction(action, dose, { qty, eventTime })}
+                onClick={() => handleAction(action)}
                 className={cn(
                   "rounded-lg border py-1.5 text-[10px] font-bold transition-colors disabled:opacity-50",
-                  ACTION_CLASS[action.status]
+                  ACTION_CLASS[action.status],
+                  pendingPass && action.status === "Administered" && "ring-2 ring-emerald-500 ring-offset-1"
                 )}
               >
                 {action.label}
               </button>
             ))}
           </div>
+
+          {pendingPass && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1.5">
+              <p className="min-w-0 flex-1 text-[10px] font-semibold text-emerald-800">
+                Passing at {formatTime(eventTime)} — change the time above if it was different.
+              </p>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => onAction(DOSE_ACTIONS[0], dose, { qty, eventTime })}
+                className="rounded-md bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+              >
+                Save
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => setPendingPass(false)}
+                className="rounded-md border border-border bg-card px-2.5 py-1 text-[10px] font-bold text-foreground disabled:opacity-50"
+              >
+                Cancel
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
