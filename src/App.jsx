@@ -59,6 +59,7 @@ import RedirectIfAuthenticated from './components/shared/RedirectIfAuthenticated
 import StaffOnboardingGuard from './components/shared/StaffOnboardingGuard';
 import MyProfile from './pages/MyProfile';
 import MyOnboarding from './pages/MyOnboarding';
+import Unsubscribe from './pages/Unsubscribe';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
@@ -73,6 +74,15 @@ const AuthenticatedApp = () => {
     return (
       <Routes>
         <Route path="/welcome" element={<StaffWelcome />} />
+      </Routes>
+    );
+  }
+
+  // Public email preferences page — reachable signed in or out, outside the app layout
+  if (location.pathname === '/unsubscribe') {
+    return (
+      <Routes>
+        <Route path="/unsubscribe" element={<Unsubscribe />} />
       </Routes>
     );
   }
