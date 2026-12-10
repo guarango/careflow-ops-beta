@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { requireAdmin } from '../../shared/functionAuth.ts';
+import { REMINDER_EMAILS_ENABLED, sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called daily by a scheduled workflow.
 // Checks quarterly summaries for deadline compliance:
@@ -43,7 +44,7 @@ Deno.serve(async (req) => {
         for (const mgr of managers) {
           const message = `Quarterly Summary for ${summary.client_name} (${summary.quarter}) is due in ${daysUntilDue} days (${summary.due_date}).`;
 
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: mgr.email,
             subject: `[Reminder] Careflow – Quarterly Summary Due in ${daysUntilDue} Days`,
             body: buildEmailBody(message, `/summaries/quarterly/${summary.id}`),
@@ -59,7 +60,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: 'goal_clock_out',
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
         }
         await base44.asServiceRole.entities.QuarterlySummary.update(summary.id, {
@@ -73,7 +74,7 @@ Deno.serve(async (req) => {
         for (const mgr of managers) {
           const message = `URGENT: Quarterly Summary for ${summary.client_name} (${summary.quarter}) is due in ${daysUntilDue} day(s) (${summary.due_date}).`;
 
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: mgr.email,
             subject: `[URGENT] Careflow – Quarterly Summary Due in ${daysUntilDue} Day(s)`,
             body: buildEmailBody(message, `/summaries/quarterly/${summary.id}`, true),
@@ -89,7 +90,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: 'goal_escalation',
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
         }
         await base44.asServiceRole.entities.QuarterlySummary.update(summary.id, {
@@ -130,7 +131,7 @@ Deno.serve(async (req) => {
         for (const admin of admins) {
           const message = `OVERDUE: Quarterly Summary for ${summary.client_name} (${summary.quarter}) was due ${summary.due_date} and has not been sent to the Support Coordinator.`;
 
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: admin.email,
             subject: `[ESCALATION] Careflow – Overdue Quarterly Summary`,
             body: buildEmailBody(message, `/summaries/quarterly/${summary.id}`, true),
@@ -146,7 +147,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: 'goal_escalation',
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
         }
         escalations++;

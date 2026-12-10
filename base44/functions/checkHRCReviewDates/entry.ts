@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { requireAdmin } from '../../shared/functionAuth.ts';
+import { REMINDER_EMAILS_ENABLED, sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called daily by scheduled workflow
 // Scans all BehaviorSupportPlan records for human_rights_restrictions with upcoming review dates
@@ -73,7 +74,7 @@ Deno.serve(async (req) => {
 
           const message = `HRC Review Reminder: The human rights restriction "${restrictionType}" for ${clientName} ${daysLabel} (review date: ${reviewDate}). Please ensure the Human Rights Committee reviews this restriction and documents approval.`;
 
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: admin.email,
             subject: `[HRC Review] Careflow – ${restrictionType} for ${clientName} ${daysLabel}`,
             body: `<div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #f8fafc; border-radius: 12px;">
@@ -100,7 +101,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: stage,
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
 
           notifiedKeys.add(key);

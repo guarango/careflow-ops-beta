@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { requireAdmin } from '../../shared/functionAuth.ts';
+import { REMINDER_EMAILS_ENABLED, sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called by scheduled workflow every 5 minutes
 // Checks for med passes at 3 stages:
@@ -104,7 +105,7 @@ Deno.serve(async (req) => {
 
             const message = `You have a med pass due now at ${locationName}.`;
 
-            await base44.asServiceRole.integrations.Core.SendEmail({
+            await sendReminderEmail(base44, {
               to: s.email,
               subject: `[Reminder] Careflow – Med Pass Due at ${locationName}`,
               body: buildEmailBody(message, `/emar`),
@@ -124,7 +125,7 @@ Deno.serve(async (req) => {
               message,
               trigger_stage: 'at_time',
               status: 'unread',
-              email_sent: true,
+              email_sent: REMINDER_EMAILS_ENABLED,
             });
 
             notifiedKeys.add(key);
@@ -165,7 +166,7 @@ Deno.serve(async (req) => {
 
             const message = `You have a missed med pass at ${locationName}. Please document immediately or contact your supervisor.`;
 
-            await base44.asServiceRole.integrations.Core.SendEmail({
+            await sendReminderEmail(base44, {
               to: s.email,
               subject: `[Action Required] Careflow – Missed Med Pass at ${locationName}`,
               body: buildEmailBody(message, `/emar`),
@@ -185,7 +186,7 @@ Deno.serve(async (req) => {
               message,
               trigger_stage: 'reminder',
               status: 'unread',
-              email_sent: true,
+              email_sent: REMINDER_EMAILS_ENABLED,
             });
 
             notifiedKeys.add(key);
@@ -203,7 +204,7 @@ Deno.serve(async (req) => {
 
             const message = `A staff member has a missed med pass at ${locationName}. Immediate follow-up required.`;
 
-            await base44.asServiceRole.integrations.Core.SendEmail({
+            await sendReminderEmail(base44, {
               to: admin.email,
               subject: `[Escalation] Careflow – Missed Med Pass at ${locationName}`,
               body: buildEmailBody(message, `/emar`, true),
@@ -222,7 +223,7 @@ Deno.serve(async (req) => {
               message,
               trigger_stage: 'escalation',
               status: 'unread',
-              email_sent: true,
+              email_sent: REMINDER_EMAILS_ENABLED,
             });
 
             notifiedKeys.add(key);

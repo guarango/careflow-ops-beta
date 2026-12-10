@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { getCaller, unauthorized, forbidden } from '../../shared/functionAuth.ts';
+import { sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Central multi-channel notification dispatcher.
 // Creates an in-app notification (always) and dispatches to email, SMS, and push
@@ -163,14 +164,14 @@ Deno.serve(async (req) => {
   </div>
 </div>`;
 
-      await base44.asServiceRole.integrations.Core.SendEmail({
+      const emailed = await sendReminderEmail(base44, {
         to: mailRecipient,
         subject,
         body: emailBody,
-      }).catch(() => {});
+      }).catch(() => false);
 
-      await base44.asServiceRole.entities.AppNotification.update(notification.id, { email_sent: true });
-      sentChannels.push('email');
+      await base44.asServiceRole.entities.AppNotification.update(notification.id, { email_sent: emailed });
+      if (emailed) sentChannels.push('email');
     }
 
     // ── Send SMS (only if staff opted in) ─────────────────────────────────

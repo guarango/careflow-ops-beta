@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { requireAdmin } from '../../shared/functionAuth.ts';
 import { buildComplianceDeadlines, digestItems, lateItems, localTodayISO } from '../../shared/complianceDeadlines.ts';
+import { sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Runs daily at 7am via a scheduled workflow.
 //  · Manager: daily digest of items due within 7 days or late.
@@ -89,12 +90,12 @@ export default async function (req: Request): Promise<Response> {
         status: 'unread',
       });
       if (manager.email) {
-        await base44.asServiceRole.integrations.Core.SendEmail({
+        const emailed = await sendReminderEmail(base44, {
           to: manager.email,
           subject: 'CareFlow – compliance deadlines due this week',
           body: emailBody([message]),
-        }).catch(() => {});
-        await db.AppNotification.update(notification.id, { email_sent: true }).catch(() => {});
+        }).catch(() => false);
+        await db.AppNotification.update(notification.id, { email_sent: emailed }).catch(() => {});
       }
       await recordSend({ recipient: manager, kind: 'Manager daily digest', details: `${items.length} item(s), ${late} late` });
       digests++;
@@ -125,12 +126,12 @@ export default async function (req: Request): Promise<Response> {
           status: 'unread',
         });
         if (admin.email) {
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          const emailed = await sendReminderEmail(base44, {
             to: admin.email,
             subject: 'CareFlow – weekly compliance digest',
             body: emailBody([message]),
-          }).catch(() => {});
-          await db.AppNotification.update(notification.id, { email_sent: true }).catch(() => {});
+          }).catch(() => false);
+          await db.AppNotification.update(notification.id, { email_sent: emailed }).catch(() => {});
         }
         await recordSend({ recipient: admin, kind: 'Admin weekly digest', details: `${items.length} item(s), ${late} late` });
         digests++;
@@ -157,12 +158,12 @@ export default async function (req: Request): Promise<Response> {
           status: 'unread',
         });
         if (admin.email && notification?.id) {
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          const emailed = await sendReminderEmail(base44, {
             to: admin.email,
             subject: 'CareFlow – compliance item is late',
             body: emailBody([message]),
-          }).catch(() => {});
-          await db.AppNotification.update(notification.id, { email_sent: true }).catch(() => {});
+          }).catch(() => false);
+          await db.AppNotification.update(notification.id, { email_sent: emailed }).catch(() => {});
         }
         await recordSend({ recipient: admin, kind: 'Admin late alert', details: relatedId });
       }

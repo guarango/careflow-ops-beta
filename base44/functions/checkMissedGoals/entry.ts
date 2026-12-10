@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { requireAdmin } from '../../shared/functionAuth.ts';
+import { REMINDER_EMAILS_ENABLED, sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called by scheduled automation every 5 minutes
 // Checks EVV clock-outs and fires goal documentation alerts
@@ -70,7 +71,7 @@ Deno.serve(async (req) => {
         const staffKey = `${shift.id}__goal_clock_out__${shift.staff_id}`;
         if (!notifiedKeys.has(staffKey) && staffMember) {
           const message = `Incomplete Documentation: You clocked out but have unsigned goal data for ${clientName}. Please complete documentation now. After 2 hours, your supervisor will be notified. Goals: ${goalNames}`;
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: staffMember.email,
             subject: `[Action Required] Careflow – Goal Sign-Off Reminder for ${clientName}`,
             body: buildEmailBody(message, false, '/goals'),
@@ -89,7 +90,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: 'goal_clock_out',
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
         }
       }
@@ -100,7 +101,7 @@ Deno.serve(async (req) => {
           const adminKey = `${shift.id}__goal_escalation__${admin.id}`;
           if (notifiedKeys.has(adminKey)) continue;
           const message = `Goal Documentation Alert: ${staffName} clocked out at ${clockOutDisplay} and has not completed goal sign-offs for ${clientName}. Goals affected: ${goalNames}. Follow-up required.`;
-          await base44.asServiceRole.integrations.Core.SendEmail({
+          await sendReminderEmail(base44, {
             to: admin.email,
             subject: `[Staff Alert] Careflow – Missed Sign-Off: ${staffName} / ${clientName}`,
             body: buildEmailBody(message, true, '/goals'),
@@ -119,7 +120,7 @@ Deno.serve(async (req) => {
             message,
             trigger_stage: 'goal_escalation',
             status: 'unread',
-            email_sent: true,
+            email_sent: REMINDER_EMAILS_ENABLED,
           });
         }
       }

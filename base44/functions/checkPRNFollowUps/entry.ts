@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { requireAdmin } from '../../shared/functionAuth.ts';
+import { REMINDER_EMAILS_ENABLED, sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called by scheduled workflow every 5 minutes
 // Checks for PRN medication logs that are 60+ minutes old without an effectiveness note
@@ -60,7 +61,7 @@ Deno.serve(async (req) => {
 
       const message = `A PRN medication was administered 60+ minutes ago. Please record the effectiveness note in the eMAR.`;
 
-      await base44.asServiceRole.integrations.Core.SendEmail({
+      await sendReminderEmail(base44, {
         to: staffEmail,
         subject: `[Follow-Up Required] Careflow – PRN Effectiveness Note`,
         body: `<div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #f8fafc; border-radius: 12px;">
@@ -89,7 +90,7 @@ Deno.serve(async (req) => {
         message,
         trigger_stage: 'prn_followup',
         status: 'unread',
-        email_sent: true,
+        email_sent: REMINDER_EMAILS_ENABLED,
       });
 
       notifiedKeys.add(key);

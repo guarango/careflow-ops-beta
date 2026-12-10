@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { requireAdmin } from '../../shared/functionAuth.ts';
 import { dueFiscalYearEndYear, fiscalYearBounds } from '../../shared/annualReport.ts';
+import { sendReminderEmail } from '../../shared/reminderEmails.ts';
 
 // Called daily by a scheduled workflow. Notifies Admins only on July 1 and
 // August 15, and stops once the Admin records the submission date.
@@ -86,7 +87,7 @@ export default async function (req: Request): Promise<Response> {
       }).catch(() => {});
 
       if (admin.email) {
-        await base44.asServiceRole.integrations.Core.SendEmail({
+        await sendReminderEmail(base44, {
           to: admin.email,
           subject: stage === 'aug15'
             ? 'CareFlow – Annual DSPD report due August 30'
