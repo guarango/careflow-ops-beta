@@ -486,7 +486,7 @@ export default function Timecards() {
 
       {/* New Timecard Dialog */}
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader><DialogTitle>New Timecard Entry</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div>
@@ -550,7 +550,7 @@ export default function Timecards() {
 
       {/* Lock Confirmation Dialog */}
       <Dialog open={lockConfirmOpen} onOpenChange={setLockConfirmOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Lock className="w-5 h-5 text-amber-600" />
@@ -572,7 +572,7 @@ export default function Timecards() {
 
       {/* Timecard Approval Confirmation Dialog */}
       <Dialog open={approveConfirmOpen} onOpenChange={setApproveConfirmOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-accent" />
@@ -632,7 +632,7 @@ export default function Timecards() {
 
       {/* OT Override Confirmation Dialog */}
       <Dialog open={otOverrideOpen} onOpenChange={setOtOverrideOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-orange-500" />

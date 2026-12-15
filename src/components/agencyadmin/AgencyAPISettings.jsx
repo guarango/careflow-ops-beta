@@ -102,9 +102,9 @@ export default function AgencyAPISettings({ agency, onSave, saving }) {
 
       {/* API Log */}
       {logs.length > 0 && (
-        <div className="bg-card border border-border rounded-xl overflow-hidden">
+        <div className="bg-card border border-border rounded-xl overflow-x-auto">
           <div className="px-5 py-3 border-b border-border"><h3 className="font-semibold text-foreground text-sm">Recent API Activity</h3></div>
-          <table className="w-full text-xs">
+          <table className="w-full text-xs min-w-[560px]">
             <thead><tr className="bg-muted/30 border-b border-border">
               {["Time", "Method", "Endpoint", "Status", "ms"].map(h => <th key={h} className="text-left px-4 py-2 text-muted-foreground font-semibold">{h}</th>)}
             </tr></thead>

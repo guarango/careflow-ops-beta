@@ -217,9 +217,9 @@ export default function AuditReportDialog({ open, onClose, user }) {
               <p className="text-xs text-muted-foreground mt-1">Generated {new Date().toLocaleDateString()} · DHHS 91172 Review Tool Format</p>
             </div>
             {reportData.sections.map(section => (
-              <div key={section.part} className="border rounded-lg overflow-hidden">
+              <div key={section.part} className="border rounded-lg overflow-x-auto">
                 <div className="bg-primary/10 px-3 py-2 font-semibold text-sm">{section.part}</div>
-                <table className="w-full text-sm">
+                <table className="w-full text-sm min-w-[560px]">
                   <thead className="bg-muted/30">
                     <tr>
                       <th className="text-left p-2 font-medium">Item</th>

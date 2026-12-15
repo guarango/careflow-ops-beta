@@ -460,7 +460,7 @@ export default function ISPEditor({ plan, clients, onSave, onCancel, saving }) {
               <Button size="sm" variant="outline" onClick={() => setNested("team_input", "attendees", [...((form.team_input || {}).attendees || []), {}])} className="gap-1"><Plus className="w-3.5 h-3.5" />Add</Button>
             </div>
             {((form.team_input || {}).attendees || []).map((att, i) => (
-              <div key={i} className="grid grid-cols-3 gap-2 mb-2">
+              <div key={i} className="grid grid-cols-1 gap-2 mb-2 sm:grid-cols-3">
                 <Input placeholder="Name" value={att.name || ""} onChange={e => { const arr=[...((form.team_input||{}).attendees||[])]; arr[i]={...arr[i],name:e.target.value}; setNested("team_input","attendees",arr); }} className="text-xs h-7" />
                 <Input placeholder="Relationship" value={att.relationship || ""} onChange={e => { const arr=[...((form.team_input||{}).attendees||[])]; arr[i]={...arr[i],relationship:e.target.value}; setNested("team_input","attendees",arr); }} className="text-xs h-7" />
                 <Select value={att.attendance_method || ""} onValueChange={v => { const arr=[...((form.team_input||{}).attendees||[])]; arr[i]={...arr[i],attendance_method:v}; setNested("team_input","attendees",arr); }}>
@@ -482,7 +482,7 @@ export default function ISPEditor({ plan, clients, onSave, onCancel, saving }) {
               <Button size="sm" variant="outline" onClick={() => setNested("team_input","action_items",[...((form.team_input||{}).action_items||[]),{}])} className="gap-1"><Plus className="w-3.5 h-3.5" />Add</Button>
             </div>
             {((form.team_input || {}).action_items || []).map((item, i) => (
-              <div key={i} className="grid grid-cols-3 gap-2 mb-2">
+              <div key={i} className="grid grid-cols-1 gap-2 mb-2 sm:grid-cols-3">
                 <Input placeholder="Action" value={item.action||""} onChange={e=>{const arr=[...((form.team_input||{}).action_items||[])];arr[i]={...arr[i],action:e.target.value};setNested("team_input","action_items",arr);}} className="text-xs h-7" />
                 <Input placeholder="Responsible Party" value={item.responsible_party||""} onChange={e=>{const arr=[...((form.team_input||{}).action_items||[])];arr[i]={...arr[i],responsible_party:e.target.value};setNested("team_input","action_items",arr);}} className="text-xs h-7" />
                 <Input type="date" value={item.due_date||""} onChange={e=>{const arr=[...((form.team_input||{}).action_items||[])];arr[i]={...arr[i],due_date:e.target.value};setNested("team_input","action_items",arr);}} className="text-xs h-7" />
@@ -520,7 +520,7 @@ export default function ISPEditor({ plan, clients, onSave, onCancel, saving }) {
           </div>
           {(form.signatures || []).map((sig, i) => (
             <div key={i} className={cn("border-2 rounded-xl p-3 space-y-2", sig.status==="Signed"?"border-emerald-200 bg-emerald-50":sig.status==="Objected"?"border-red-200 bg-red-50":"border-border")}>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <Input placeholder="Role" value={sig.role||""} onChange={e=>{const arr=[...(form.signatures||[])];arr[i]={...arr[i],role:e.target.value};set("signatures",arr);}} className="text-xs h-7" />
                 <Input placeholder="Name" value={sig.name||""} onChange={e=>{const arr=[...(form.signatures||[])];arr[i]={...arr[i],name:e.target.value};set("signatures",arr);}} className="text-xs h-7" />
                 <Input placeholder="Email" value={sig.email||""} onChange={e=>{const arr=[...(form.signatures||[])];arr[i]={...arr[i],email:e.target.value};set("signatures",arr);}} className="text-xs h-7" />

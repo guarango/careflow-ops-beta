@@ -216,7 +216,7 @@ export default function FinancialReport() {
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
-              <div className="grid grid-cols-5 gap-3 mt-4">
+              <div className="grid grid-cols-3 gap-3 mt-4 sm:grid-cols-5">
                 {arAging.map((b, i) => (
                   <div key={b.bucket} className="text-center">
                     <p className="text-lg font-bold text-foreground">${(b.amount/1000).toFixed(0)}K</p>

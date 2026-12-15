@@ -98,7 +98,7 @@ export default function ISPSignaturePanel({ plan, onUpdate, updating }) {
 
       {/* Signing Dialog */}
       <Dialog open={signingIdx !== null} onOpenChange={v => !v && setSigningIdx(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Review & Sign</DialogTitle>
             <p className="text-xs text-muted-foreground">{signingIdx !== null && sigs[signingIdx]?.role} signature for {plan.client_name}'s ISP</p>

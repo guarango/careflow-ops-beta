@@ -35,7 +35,7 @@ export default function FieldEditorDialog({ open, field, hasAnswers, saving, onC
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isEdit ? "Edit field" : "Add custom field"}</DialogTitle>
           <DialogDescription>

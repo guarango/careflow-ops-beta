@@ -80,7 +80,8 @@ export default function PayrollPreviewModal({ open, onClose, timecards, period, 
                   </span>
                 </div>
               </div>
-              <Table>
+              <div className="overflow-x-auto">
+              <Table className="min-w-[640px]">
                 <TableHeader>
                   <TableRow className="text-xs">
                     <TableHead>Date</TableHead>
@@ -122,6 +123,7 @@ export default function PayrollPreviewModal({ open, onClose, timecards, period, 
                   </TableRow>
                 </TableBody>
               </Table>
+              </div>
             </div>
           ))}
         </div>

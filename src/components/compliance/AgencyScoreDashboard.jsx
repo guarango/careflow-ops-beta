@@ -98,14 +98,14 @@ export default function AgencyScoreDashboard({ staffScore, clientScore, charting
           </CardHeader>
           <CardContent>
             {showSettings && (
-              <div className="grid grid-cols-3 gap-3 mb-4 p-3 bg-muted/40 rounded-lg">
+              <div className="grid grid-cols-1 gap-3 mb-4 p-3 bg-muted/40 rounded-lg sm:grid-cols-3">
                 {["staff", "client", "charting"].map(key => (
                   <div key={key}>
                     <Label className="text-xs capitalize">{key} Weight (%)</Label>
                     <Input type="number" value={weights[key]} onChange={e => setWeights(w => ({ ...w, [key]: parseInt(e.target.value) || 0 }))} />
                   </div>
                 ))}
-                <div className="col-span-3 flex justify-end">
+                <div className="col-span-1 flex justify-end sm:col-span-3">
                   <Button size="sm" onClick={handleSaveWeights}>Save Weights</Button>
                 </div>
               </div>

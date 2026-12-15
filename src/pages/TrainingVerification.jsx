@@ -165,7 +165,7 @@ export default function TrainingVerification() {
       )}
 
       <Dialog open={!!reviewItem} onOpenChange={() => setReviewItem(null)}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Review: {reviewItem?.is_external ? reviewItem.external_title : reviewItem?.training_title}</DialogTitle>
           </DialogHeader>

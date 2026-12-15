@@ -131,7 +131,7 @@ export default function LessonEditor({ training, lesson, onSave }) {
           <Card>
             <CardContent className="p-3">
               <p className="text-xs font-medium text-muted-foreground mb-2">Choose content type</p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {BLOCK_TYPES.map(bt => {
                   const Icon = bt.icon;
                   return (

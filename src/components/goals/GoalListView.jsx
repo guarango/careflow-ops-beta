@@ -52,7 +52,8 @@ export default function GoalListView({ goals, clients, onSelectClient, onSelectG
 
   return (
     <div className="border rounded-xl overflow-hidden bg-card">
-      <Table>
+      <div className="overflow-x-auto">
+      <Table className="min-w-[720px]">
         <TableHeader>
           <TableRow className="bg-muted/50 hover:bg-muted/50">
             <TableHead className="w-[200px]">Client</TableHead>
@@ -135,6 +136,7 @@ export default function GoalListView({ goals, clients, onSelectClient, onSelectG
           })}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }

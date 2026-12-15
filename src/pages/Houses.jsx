@@ -265,7 +265,7 @@ export default function Houses() {
               <Label>Street Address</Label>
               <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder="123 Main St" />
             </div>
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="col-span-2">
                 <Label>City</Label>
                 <Input value={form.address_city} onChange={(e) => setForm({ ...form, address_city: e.target.value })} placeholder="City" />

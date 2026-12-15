@@ -83,8 +83,8 @@ export default function QuarterlySummaries() {
         <StatCard label="Sent" value={sent} icon={<Send className="w-4 h-4" />} color="text-green-600" />
       </div>
 
-      <div className="flex gap-3 mb-4">
-        <div className="relative flex-1">
+      <div className="flex flex-wrap gap-3 mb-4">
+        <div className="relative flex-1 min-w-[180px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"

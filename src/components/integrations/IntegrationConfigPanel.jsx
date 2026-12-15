@@ -193,8 +193,8 @@ export default function IntegrationConfigPanel({ integrationRecord, agencyId, on
             <h4 className="text-sm font-semibold text-foreground">Required EVV Data Elements</h4>
             <Badge variant="secondary" className="text-[10px]">Cures Act §12006</Badge>
           </div>
-          <div className="rounded-xl border border-border overflow-hidden">
-            <table className="w-full text-xs">
+          <div className="rounded-xl border border-border overflow-x-auto">
+            <table className="w-full text-xs min-w-[520px]">
               <thead>
                 <tr className="bg-muted/40 border-b border-border">
                   <th className="text-left px-3 py-2 font-semibold text-muted-foreground">EVV Element</th>

@@ -97,11 +97,11 @@ export default function SuperAdminBilling({ agencies }) {
       )}
 
       {/* All billing records */}
-      <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="bg-card border border-border rounded-xl overflow-x-auto">
         <div className="px-5 py-3 border-b border-border">
           <h3 className="font-semibold text-foreground">All Agency Billing</h3>
         </div>
-        <table className="w-full text-sm">
+        <table className="w-full text-sm min-w-[600px]">
           <thead>
             <tr className="border-b border-border bg-muted/30">
               {["Agency", "Plan", "Billing Cycle", "Payment Status", "MRR"].map(h => (

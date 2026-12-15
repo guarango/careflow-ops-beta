@@ -173,7 +173,7 @@ export default function ArchivePage() {
       )}
 
       <Dialog open={!!target} onOpenChange={(v) => !v && setTarget(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Purge archived record</DialogTitle>
             <DialogDescription>

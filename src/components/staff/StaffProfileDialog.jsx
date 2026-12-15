@@ -22,7 +22,6 @@ export default function StaffProfileDialog({ staff, onSave, onClose, canAssign =
   const [form, setForm] = useState(staff);
   const [tab, setTab] = useState("personal");
   // Personal + Employment + Certs are always shown; Compliance and Assigned are gated.
-  const tabCols = 3 + (canViewHR ? 1 : 0) + (canAssign ? 1 : 0);
 
   const set = (field, value) => setForm(f => ({ ...f, [field]: value }));
 
@@ -89,7 +88,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, canAssign =
         )}
 
         <Tabs value={tab} onValueChange={setTab} className="flex-1 overflow-hidden flex flex-col">
-          <TabsList className={`grid flex-shrink-0 ${tabCols === 5 ? "grid-cols-5" : tabCols === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+          <TabsList className="flex w-full flex-shrink-0 justify-start overflow-x-auto whitespace-nowrap">
             <TabsTrigger value="personal"><User className="w-3.5 h-3.5 mr-1.5" />Personal</TabsTrigger>
             <TabsTrigger value="employment"><Briefcase className="w-3.5 h-3.5 mr-1.5" />Employment</TabsTrigger>
             {canViewHR && <TabsTrigger value="compliance"><Shield className="w-3.5 h-3.5 mr-1.5" />Compliance</TabsTrigger>}

@@ -73,7 +73,7 @@ export default function GoalFormDialog({ open, onClose, editing, form, setForm, 
         </DialogHeader>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 overflow-hidden flex flex-col">
-          <TabsList className="grid grid-cols-6 mx-0 shrink-0 text-[11px]">
+          <TabsList className="flex w-full justify-start overflow-x-auto whitespace-nowrap mx-0 shrink-0 text-[11px]">
             <TabsTrigger value="identity" className="text-[11px]">Identity</TabsTrigger>
             <TabsTrigger value="personcentered" className="text-[11px]">Person-Centered</TabsTrigger>
             <TabsTrigger value="clinical" className="text-[11px]">Clinical</TabsTrigger>

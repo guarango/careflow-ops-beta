@@ -93,7 +93,7 @@ export default function ProfileCertificationsCard({ staff, onAdd }) {
       </CardContent>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add a certification</DialogTitle>
             <DialogDescription>Attach a photo or PDF of the certificate. HR verifies it.</DialogDescription>

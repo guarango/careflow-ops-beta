@@ -254,7 +254,8 @@ export default function AuditLogPage() {
       ) : (
         <Card>
           <ScrollArea className="max-h-[70vh]">
-            <Table>
+            <div className="overflow-x-auto">
+            <Table className="min-w-[640px]">
               <TableHeader className="sticky top-0 bg-card z-10">
                 <TableRow>
                   <TableHead className="whitespace-nowrap">When</TableHead>
@@ -314,6 +315,7 @@ export default function AuditLogPage() {
                 })}
               </TableBody>
             </Table>
+            </div>
           </ScrollArea>
         </Card>
       )}

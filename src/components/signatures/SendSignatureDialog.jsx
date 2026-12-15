@@ -74,7 +74,7 @@ export default function SendSignatureDialog({ open, onClose, templates, packets,
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Send for Signature</DialogTitle>
           <DialogDescription>Send a template or packet to staff with a due date.</DialogDescription>

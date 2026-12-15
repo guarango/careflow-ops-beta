@@ -122,7 +122,7 @@ export default function MedErrorReviewQueue({ visibleLogs }) {
       </Card>
 
       <Dialog open={!!reviewDialog} onOpenChange={() => { setReviewDialog(null); setFollowupText(""); }}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
               {reviewDialog?.action === "convert" ? "Convert to Incident Report" : "Review Medication Error"}

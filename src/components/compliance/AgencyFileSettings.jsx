@@ -126,7 +126,7 @@ export default function AgencyFileSettings({ user }) {
       </div>
 
       <Dialog open={showAdd} onOpenChange={setShowAdd}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader><DialogTitle>Add Agency File Item</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <div><Label>Item Name</Label><Input value={newItem.item_name} onChange={e => setNewItem(n => ({ ...n, item_name: e.target.value }))} /></div>

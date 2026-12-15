@@ -183,7 +183,7 @@ export default function FunderReportBuilder() {
           </div>
 
           <Dialog open={showFunderDialog} onOpenChange={setShowFunderDialog}>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader><DialogTitle>New Funder Report Template</DialogTitle></DialogHeader>
               <div className="space-y-4 mt-2 max-h-[60vh] overflow-y-auto pr-1">
                 <div className="grid grid-cols-2 gap-4">

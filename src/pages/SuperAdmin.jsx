@@ -59,7 +59,7 @@ export default function SuperAdmin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-6">
+          <TabsList className="mb-6 flex-wrap h-auto gap-1">
             <TabsTrigger value="agencies" className="gap-2">
               <Building2 className="w-4 h-4" /> Agencies
             </TabsTrigger>

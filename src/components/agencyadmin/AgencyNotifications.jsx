@@ -368,7 +368,7 @@ export default function AgencyNotifications({ agency, saving: externalSaving }) 
       />
 
       <Dialog open={resetConfirm} onOpenChange={setResetConfirm}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Reset to recommended defaults?</DialogTitle>
             <DialogDescription>

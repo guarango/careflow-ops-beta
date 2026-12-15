@@ -154,7 +154,7 @@ export default function MedDoseRow({ dose, log, overdue, saving, onAction }) {
           )}
 
           <p className="mt-2 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Status</p>
-          <div className="mt-1 grid grid-cols-4 gap-1.5">
+          <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {DOSE_ACTIONS.map((action) => (
               <button
                 key={action.status}

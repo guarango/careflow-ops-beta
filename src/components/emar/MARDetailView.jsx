@@ -392,7 +392,8 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
             Medications Previously Administered Today
           </h3>
           <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <Table>
+            <div className="overflow-x-auto">
+            <Table className="min-w-[560px]">
               <TableHeader>
                 <TableRow className="bg-gray-50">
                   <TableHead className="text-xs text-gray-500">Scheduled Time</TableHead>
@@ -432,6 +433,7 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
                 ))}
               </TableBody>
             </Table>
+            </div>
           </div>
         </div>
       )}
