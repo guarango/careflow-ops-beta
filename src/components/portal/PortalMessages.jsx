@@ -27,7 +27,7 @@ export default function PortalMessages() {
   });
 
   const sendMessage = useMutation({
-    mutationFn: (data) => base44.entities.PortalMessage.create(data),
+    mutationFn: (data) => base44.functions.invoke("portalSendMessage", data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["portal-messages"] });
       setNewThread(false);
@@ -55,27 +55,17 @@ export default function PortalMessages() {
 
   const handleSend = () => {
     const tid = `thread-${Date.now()}`;
-    sendMessage.mutate({
-      thread_id: tid, thread_subject: subject, client_id: portalUser?.client_id,
-      client_name: portalUser?.client_name, subject,
-      sender_id: portalUser?.id, sender_name: portalUser?.full_name,
-      sender_type: "Portal User",
-      recipient_name: "Program Supervisor",
-      body, sent_at: new Date().toISOString(), is_read: false,
-    });
+    sendMessage.mutate({ thread_id: tid, thread_subject: subject, subject, body });
   };
 
   const handleReply = () => {
     if (!reply.trim() || !activeThread) return;
     const firstMsg = threads[activeThread]?.[0];
     sendMessage.mutate({
-      thread_id: activeThread, thread_subject: firstMsg?.thread_subject || firstMsg?.subject,
-      client_id: portalUser?.client_id, client_name: portalUser?.client_name,
+      thread_id: activeThread,
+      thread_subject: firstMsg?.thread_subject || firstMsg?.subject,
       subject: firstMsg?.subject,
-      sender_id: portalUser?.id, sender_name: portalUser?.full_name,
-      sender_type: "Portal User",
-      recipient_name: "Program Supervisor",
-      body: reply, sent_at: new Date().toISOString(), is_read: false,
+      body: reply,
     });
     setReply("");
   };

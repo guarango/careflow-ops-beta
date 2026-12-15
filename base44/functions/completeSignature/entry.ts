@@ -19,14 +19,18 @@ export default async function(req) {
     const request = await base44.asServiceRole.entities.SignatureRequest.get(request_id);
     if (!request) return Response.json({ error: 'Signature request not found' }, { status: 404 });
 
-    // Verify the caller owns this request (or is admin)
-    if (request.staff_id !== user.data?.staff_member_id && user.role !== 'admin' && user.role !== 'super_admin') {
-      // Still allow if the email matches
-      const userEmail = user.email;
-      const staff = await base44.asServiceRole.entities.StaffMember.get(request.staff_id).catch(() => null);
-      if (!staff || staff.email !== userEmail) {
-        return Response.json({ error: 'Not authorized to sign this document' }, { status: 403 });
-      }
+    // Re-derive the signer's identity from the server-side staff record
+    const staff = await base44.asServiceRole.entities.StaffMember.get(request.staff_id).catch(() => null);
+    const isAdmin = user.role === 'admin' || user.role === 'super_admin';
+    const isOwner = !!request.staff_id && request.staff_id === user.data?.staff_member_id;
+    const isEmailMatch = !!staff?.email && String(staff.email).toLowerCase() === String(user.email || '').toLowerCase();
+    if (!isAdmin && !isOwner && !isEmailMatch) {
+      return Response.json({ error: 'Not authorized to sign this document' }, { status: 403 });
+    }
+
+    // The signed PDF must be a file this app stored privately — never an external URL
+    if (signed_pdf_uri != null && (typeof signed_pdf_uri !== 'string' || !/^mp\/private\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/.test(signed_pdf_uri))) {
+      return Response.json({ error: 'signed_pdf_uri must reference a privately stored file in this app' }, { status: 400 });
     }
 
     // Capture IP and device info from request headers
@@ -38,8 +42,14 @@ export default async function(req) {
     const now = new Date();
     const signedAt = now.toISOString();
 
+    // Bind the fingerprint to the template document the signer actually saw
+    const template = request.template_id
+      ? await base44.asServiceRole.entities.SignatureTemplate.get(request.template_id).catch(() => null)
+      : null;
+    const templateDocument = template?.document_url || '';
+
     // Compute document fingerprint
-    const fingerprintInput = `${request.template_id}|${request.staff_id}|${signedAt}|${JSON.stringify(field_data)}`;
+    const fingerprintInput = `${request.template_id}|${templateDocument}|${request.staff_id}|${signedAt}|${JSON.stringify(field_data || [])}`;
     const encoder = new TextEncoder();
     const data = encoder.encode(fingerprintInput);
     const hashBuffer = await crypto.subtle.digest('SHA-256', data);
@@ -47,8 +57,8 @@ export default async function(req) {
     const document_fingerprint = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 
     const certificate_data = {
-      signer_name: request.staff_name,
-      signer_email: request.staff_email || user.email,
+      signer_name: staff?.full_name || request.staff_name,
+      signer_email: staff?.email || request.staff_email || user.email,
       signed_at: signedAt,
       ip_address,
       device_type,

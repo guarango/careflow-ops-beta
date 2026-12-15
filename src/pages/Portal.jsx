@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import PortalLogin from "@/components/portal/PortalLogin";
 import PortalShell from "@/components/portal/PortalShell";
 import PortalDashboard from "@/components/portal/PortalDashboard";
@@ -14,45 +14,49 @@ import PortalGrievancePage from "@/components/portal/PortalGrievance";
 import PortalConsentView from "@/components/portal/PortalConsentView";
 import PortalMemoryStream from "@/components/portal/PortalMemoryStream";
 import PortalMilestones from "@/components/portal/PortalMilestones";
+import { base44 } from "@/api/base44Client";
 
 // Portal context – simulates a logged-in portal session (separate from staff auth)
 export const PortalContext = React.createContext(null);
 
-const DEMO_PORTAL_USER = {
-  id: "portal-demo-001",
-  full_name: "Sandra Rivera",
-  email: "sandra.rivera@example.com",
-  portal_role: "Guardian",
-  relationship: "Mother",
-  client_id: "demo-client",
-  client_name: "Marcus Rivera",
-  access_level: "Full",
-  messaging_enabled: true,
-};
-
 export default function Portal() {
   const [portalUser, setPortalUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const location = useLocation();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    // Check for existing portal session
-    const stored = sessionStorage.getItem("portal_session");
-    if (stored) {
-      try { setPortalUser(JSON.parse(stored)); } catch {}
+  // Portal identity always comes from the server, never from browser storage.
+  const verifyPortalSession = async () => {
+    try {
+      const res = await base44.functions.invoke("portalSession", {});
+      return {
+        user: res?.data?.authorized ? res.data.portal_user : null,
+        error: res?.data?.error || "This account is not linked to a family portal user.",
+      };
+    } catch (err) {
+      return {
+        user: null,
+        error: err?.response?.data?.error || "Could not verify your portal access.",
+      };
     }
-    setIsLoading(false);
+  };
+
+  useEffect(() => {
+    let active = true;
+    verifyPortalSession()
+      .then((result) => { if (active) setPortalUser(result.user); })
+      .finally(() => { if (active) setIsLoading(false); });
+    return () => { active = false; };
   }, []);
 
-  const handleLogin = (user) => {
-    sessionStorage.setItem("portal_session", JSON.stringify(user));
-    setPortalUser(user);
+  const handleLogin = async () => {
+    const result = await verifyPortalSession();
+    if (!result.user) return { ok: false, error: result.error };
+    setPortalUser(result.user);
     navigate("/portal/dashboard");
+    return { ok: true };
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem("portal_session");
     setPortalUser(null);
     navigate("/portal");
   };
@@ -66,7 +70,7 @@ export default function Portal() {
   }
 
   return (
-    <PortalContext.Provider value={{ portalUser, handleLogout, handleLogin, DEMO_PORTAL_USER }}>
+    <PortalContext.Provider value={{ portalUser, handleLogout, handleLogin }}>
       <Routes>
         <Route
           path="/"
